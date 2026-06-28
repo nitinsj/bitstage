@@ -1,0 +1,8 @@
+node_modules
+.env
+scenes
+frames
+*.mp4
+projects
+*.mp3
+.DS_Store

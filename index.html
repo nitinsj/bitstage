@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <style>
+        body { 
+            margin: 0; 
+            overflow: hidden; 
+            background: #050510; /* Deep Space */
+            font-family: 'Arial', sans-serif;
+            /* Explicit dimensions match the 1080p Puppeteer viewport */
+            width: 1920px;
+            height: 1080px;
+        }
+
+        /* Layer 1: Far Stars (Slowest) — FIX: Pure CSS dot pattern, no external CDN */
+        .stars {
+            position: absolute;
+            width: 200%; height: 200%;
+            /* Three overlapping radial-gradient layers create a convincing starfield
+               without any network requests — safe in headless Puppeteer */
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.9) 1px, transparent 1px),
+                radial-gradient(circle, rgba(255,255,255,0.55) 1px, transparent 1px),
+                radial-gradient(circle, rgba(200,220,255,0.35) 1px, transparent 1px);
+            background-size: 180px 180px, 280px 280px, 120px 120px;
+            background-position: 0 0, 90px 60px, 40px 100px;
+            animation: moveLayer 60s linear infinite;
+            opacity: 0.7;
+        }
+
+        /* Layer 2: Moving Nebulae (Medium) */
+        .nebula {
+            position: absolute;
+            width: 150%; height: 150%;
+            background: radial-gradient(circle, rgba(75,0,130,0.3) 0%, transparent 70%);
+            top: -25%; left: -25%;
+            animation: moveLayer 30s linear infinite;
+        }
+
+        /* Layer 3: Passing Planets (Fastest) */
+        .planet {
+            position: absolute;
+            width: 150px; height: 150px;
+            background: radial-gradient(circle, #ff7f50, #d2691e);
+            border-radius: 50%;
+            top: 40%; left: 120%;
+            box-shadow: 0 0 50px rgba(255, 127, 80, 0.5);
+            animation: planetPass 15s linear infinite;
+        }
+
+        /* The Spaceship (Static/Bobbing) */
+        #spaceship {
+            position: absolute;
+            bottom: 20%; left: 20%;
+            font-size: 50px;
+            animation: bob 3s ease-in-out infinite;
+            z-index: 10;
+        }
+
+        @keyframes moveLayer {
+            from { transform: translate(0, 0); }
+            to { transform: translate(-50%, -50%); }
+        }
+
+        @keyframes planetPass {
+            from { transform: translateX(0); }
+            to { transform: translateX(-140vw); }
+        }
+
+        @keyframes bob {
+            0%, 100% { transform: translateY(0) rotate(5deg); }
+            50% { transform: translateY(-20px) rotate(-5deg); }
+        }
+
+        /* Text Overlay */
+        .overlay {
+            position: absolute;
+            top: 10%; width: 100%;
+            text-align: center;
+            color: white;
+            font-size: 3rem;
+            text-shadow: 0 0 20px cyan;
+            opacity: 0;
+            animation: fadeInOut 15s infinite;
+        }
+
+        @keyframes fadeInOut {
+            0%, 10% { opacity: 0; }
+            30%, 70% { opacity: 1; }
+            90%, 100% { opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="stars"></div>
+    <div class="nebula"></div>
+    <div class="planet"></div>
+    <div id="spaceship">🚀</div>
+    <div class="overlay">COSMIC VOYAGE</div>
+</body>
+</html>

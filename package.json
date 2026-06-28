@@ -1,0 +1,24 @@
+{
+  "name": "html-to-video-poc",
+  "version": "1.0.0",
+  "description": "Local-LLM HTML-to-video pipeline: Gemma generates scripts + HTML scenes, Puppeteer renders frames, FFmpeg assembles the final MP4.",
+  "main": "pipeline.js",
+  "scripts": {
+    "generate": "node pipeline.js",
+    "render": "node render.js",
+    "render:only": "node pipeline.js --render-only",
+    "script:only": "node pipeline.js --script-only",
+    "html:only": "node pipeline.js --html-only",
+    "clean": "rm -rf scenes/ frames/ output.mp4 voiceover.mp3 background_music.mp3",
+    "clean:frames": "rm -rf frames/ output.mp4",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "fs-extra": "^11.3.5",
+    "puppeteer": "^25.1.0"
+  }
+}
